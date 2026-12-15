@@ -1,7 +1,7 @@
 {
     "name": "pua",
-    "version": "1.2.0",
-    "description": "PUA Motivator -- forces AI to exhaust all solutions before giving up. Chinese version: corporate PUA rhetoric (Alibaba, ByteDance, Huawei, Tencent). English 'PIP Edition': Performance Improvement Plan (Amazon, Google, Meta, Netflix, Stripe). Same engine, two cultural faces. All task types: code, research, writing, deployment, infra.",
+    "version": "3.5.1",
+    "description": "Opt-in productivity coaching for CodeBuddy. Use for explicit PUA/try-harder requests, repeated-failure frustration, retry/change-approach requests, completion checks, evidence requests, and Ding-style workplace reminders.",
     "author": {
         "name": "探微安全实验室",
         "url": "https://github.com/tanweai"
@@ -12,11 +12,27 @@
     "keywords": [
         "pua",
         "motivation",
-        "never-give-up",
-        "alibaba",
+        "productivity",
+        "try-harder",
+        "retry",
+        "change-approach",
+        "frustration",
+        "quality-check",
+        "completion-checks",
+        "verify-before-done",
+        "evidence-first",
+        "delivery-quality",
+        "workplace-reminders",
+        "workplace-process",
+        "ding-style",
+        "structured-troubleshooting",
         "corporate-culture",
-        "pip",
-        "performance-improvement-plan",
+        "methodology",
+        "offline",
+        "diagnosis-first",
+        "cloudflare",
+        "feedback",
+        "jsonl",
         "codebuddy"
     ],
     "category": "Productivity"

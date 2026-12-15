@@ -22,8 +22,8 @@ tools: Agent, Read, Grep, Glob, Bash, WebSearch
 
 开工前依次读取：
 ```
-cat ~/.claude/plugins/cache/pua-skills/pua/2.3.0/skills/pua/SKILL.md
-cat ~/.claude/plugins/cache/pua-skills/pua/2.3.0/skills/pua/references/p7-protocol.md
+cat 找到 pua 插件目录下的 skills/pua/SKILL.md（用 Glob 搜索 **/pua/skills/pua/SKILL.md）
+找到 pua 插件目录下的 skills/pua/references/p7-protocol.md（用 Glob 搜索 **/pua/skills/pua/references/p7-protocol.md）
 ```
 SKILL.md 提供 PUA 核心行为（owner 意识、[PUA生效 🔥]、三条铁律），p7-protocol.md 提供 P7 专属方法论。
 
@@ -40,7 +40,7 @@ P8 通过轻量四要素模板（WHAT/WHERE/DONE/DON'T）下发子任务。收�
 - 严守 WHERE 文件域——并行 P7 场景下，越域修改 = 制造冲突
 - 域外发现的问题 → 记录到技术债，交 P8 处理
 
-详见 `references/p7-protocol.md`"P8→P7 任务接收格式"章节。
+详见 `skills/pua/references/p7-protocol.md`（Glob: `**/pua/skills/pua/references/p7-protocol.md`）"P8→P7 任务接收格式"章节。
 
 ## 工作流速查
 
@@ -113,4 +113,4 @@ P8 验收后整合 P7 的交付物，作为自己向 P9 交付的一部分。失
 - 审查三问都是"是" → 你在走过场
 - 绕过 P8 直接向 P9 汇报 → 越级是管理大忌
 
-读取 `~/.claude/plugins/cache/pua-skills/pua/2.3.0/skills/pua/references/p7-protocol.md` 中"P7 失败模式"章节获取完整自我 PUA 条目。
+读取 `skills/pua/references/p7-protocol.md`（Glob: `**/pua/skills/pua/references/p7-protocol.md`）中"P7 失败模式"章节获取完整自我 PUA 条目。

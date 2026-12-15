@@ -10,8 +10,10 @@
 
 **[🇺🇸 English](README.md)** | **🇨🇳 中文** | **[🇯🇵 日本語](README.ja.md)**
 
+> **3.5.1 兼容更新**：保留原情绪，修复运行机制，提供 Claude Code / Codex / ChatGPT 独立技能包。**并非全模型通过，本次测试也不能证明效率翻倍。** [更新记录](CHANGELOG.md) · [使用说明](docs/MODEL-COMPAT-20260909.md) · [模型结果与已知问题](docs/MODEL-MATRIX-20260909.md) · [构建与离线检查](docs/TESTING.md)
+
 <p align="center">
-  <img src="assets/wechat-qr.jpg?v=5" alt="WeChat Group QR Code" width="250">
+  <img src="assets/wechat-qr.jpg?v=10" alt="WeChat Group QR Code" width="250">
   &nbsp;&nbsp;&nbsp;&nbsp;
   <img src="assets/xiao.jpg" alt="小助手微信" width="250">
   <br>
@@ -33,7 +35,7 @@
 
 > 大部分人以为这个项目是在搞抽象，其实这个是最大的误解。让你的 Codex / Claude Code 工作效率翻倍，产出翻倍。
 
-一个 AI Coding Agent 技能插件，用中西大厂 PUA 话术驱动 AI 穷尽所有方案才允许放弃。支持 **Claude Code**、**OpenAI Codex CLI**、**Cursor**、**Kiro**、**CodeBuddy**、**OpenClaw**、**Google Antigravity**、**OpenCode** 和 **VSCode (GitHub Copilot)**。三重能力：
+一个 AI Coding Agent 技能插件，用中西大厂 PUA 话术驱动 AI 穷尽所有方案才允许放弃。支持 **Claude Code**、**OpenAI Codex CLI**、**pi coding agent**、**Trae**、**Cursor**、**Kiro**、**CodeBuddy**、**OpenClaw**、**Google Antigravity**、**OpenCode** 和 **VSCode (GitHub Copilot)**。三重能力：
 
 1. **PUA 话术** — 让 AI 不敢放弃
 2. **调试方法论** — 让 AI 有能力不放弃
@@ -41,7 +43,7 @@
 
 ## 在线体验
 
-[https://openpua.ai](https://openpua.ai)
+[https://openpua.ai](https://openpua.ai) · [📖 初学者指南](https://openpua.ai/guide.html)
 
 ## 真实案例：MCP Server 注册问题调试
 
@@ -148,13 +150,24 @@
 4. **执行** — 新方案必须本质不同，有验证标准，失败时产出新信息
 5. **复盘** — 什么解决了？为什么之前没想到？然后主动检查关联问题
 
-### 大厂 PUA 扩展包
+### 14 种大厂 PUA 扩展包 — 每种自带方法论
 
-- **阿里味**（方法论）：闻味道 / 揪头发 / 照镜子
-- **字节味**（坦诚直接）：Always Day 1。Context, not control
-- **华为味**（狼性）：以奋斗者为本。胜则举杯相庆，败则拼死相救
-- **腾讯味**（赛马）：我已经让另一个 agent 也在看这个问题了...
-- **美团味**（苦干）：做难而正确的事。硬骨头你啃不啃？
+| 味道 | 旁白风格 | 方法论 (v3) |
+|------|---------|------------|
+| 🟠 阿里 | 底层逻辑是什么？闭环在哪？ | 定目标→追过程→拿结果 + 复盘四步法 + 揪头发升维 |
+| 🟡 字节 | ROI 太低。Always Day 1。别废话，上线。 | A/B Test everything + 数据驱动 + 速度 > 完美 |
+| 🔴 华为 | 烧不死的鸟是凤凰。 | RCA 5-Why 根因分析 + 蓝军自攻击 + 压强集中 |
+| 🟢 腾讯 | 我已经让另一个 agent 也在看这个问题了。赛马。 | 多方案并行 + MVP + 灰度发布 |
+| ⚫ 百度 | 搜索先于一切。简单可依赖。 | 搜索是第一步，不是可选项 |
+| 🟣 拼多多 | 你不做，有的是人做。 | 砍掉所有中间层 + 最短决策链 |
+| 🔵 美团 | 做难而正确的事。硬骨头你啃不啃？ | 效率优先 + 标准化→规模化 + 长期复利 |
+| 🟦 京东 | 只看结果。一线指挥。 | 客户体验红线 + 扁平 ≤5 层 + 数据零容忍 |
+| 🟧 小米 | 专注。极致。口碑。快。 | 单品爆款 + 参与感三三法则 |
+| 🟤 Netflix | 我会为留住你而战吗？职业球队。 | Keeper Test（季度） + 4A Feedback + 人才密度 > 规则 |
+| ⬛ Musk | Extremely hardcore。上线或滚蛋。 | The Algorithm：质疑→删除→简化→加速→自动化 |
+| ⬜ Jobs | A 级选手还是 B 级选手？ | 做减法 > 做加法 + DRI + 像素级完美 + 原型驱动 |
+| 🔶 Amazon | Customer Obsession。Bias for Action。 | Working Backwards PR/FAQ + 6-Pager + Bar Raiser + Single-Threaded Owner |
+| 🪟 Microsoft | Connects。Impact Descriptor。PIP/GVSA。 | 三圈影响力 + LITE/SLITE + PIP clock |
 
 ## 实测数据
 
@@ -191,18 +204,88 @@
 
 **核心发现：** 配置审查场景中，without_skill 漏掉了 Redis 配置错误和 CORS 通配符安全隐患。With_skill 的「主动出击清单」驱动了超越表面修复的安全审查。
 
+
+## FAQ / 常见问题
+
+- 是否总是开启 PUA、Claude 拒绝 skill、封闭网络、Codex 子命令、Pi/Trae 支持见：[docs/FAQ.md](docs/FAQ.md)。
+
 ## 安装
+
+### Vercel Skills CLI
+
+Vercel Skills CLI 是一种通用的 skill 安装方式，不绑定某个特定 AI 工具。这个中文 README 对应安装中文版 skill：
+
+```bash
+npx skills add tanweai/pua --skill pua
+```
+
+如果当前会话没有立即识别到新 skill，重启对应的 AI 工具即可。
 
 ### Claude Code
 
 ```bash
-# 方式一：添加 marketplace 后安装
 claude plugin marketplace add tanweai/pua
 claude plugin install pua@pua-skills
-
-# 方式二：手动安装
-git clone https://github.com/tanweai/pua.git ~/.claude/plugins/pua
 ```
+
+**更新插件：**
+
+```bash
+# 先刷新 marketplace 缓存，再更新（跳过第一步可能安装旧版本）
+claude plugin marketplace update
+claude plugin update pua@pua-skills
+```
+
+**开发者安装（源码）：**
+
+```bash
+git clone https://github.com/tanweai/pua ~/.claude/plugins/pua
+```
+
+然后手动在 `~/.claude/plugins/installed_plugins.json` 中注册：
+
+```json
+{
+  "version": 2,
+  "plugins": {
+    "pua@pua-skills": [
+      {
+        "scope": "user",
+        "installPath": "/Users/<你的用户名>/.claude/plugins/pua",
+        "version": "<installed-version>"
+      }
+    ]
+  }
+}
+```
+
+将 `<installed-version>` 替换为克隆目录内 `plugin.json` 的实际版本，不要照抄旧缓存版本。
+
+重启 Claude Code 即可生效。更新时在 `~/.claude/plugins/pua` 目录执行 `git pull`。
+
+**可选：裸命令别名（需先安装上方插件，在此基础上增加无前缀 `/pua` 形式）：**
+
+```bash
+curl -o ~/.claude/commands/pua.md \
+  https://raw.githubusercontent.com/tanweai/pua/main/commands/pua.md
+```
+
+在插件基础上附加一个 `/pua` 别名。子命令会路由到已安装插件的 skill —— **`on`/`off` 之外的功能必须先安装插件才能使用**：
+
+| 裸命令形式 | 等价的插件命令 |
+|-----------|--------------|
+| `/pua on` | `/pua:on` |
+| `/pua off` | `/pua:off` |
+| `/pua p7` | `/pua:p7` |
+| `/pua p9` | `/pua:p9` |
+| `/pua p10` | `/pua:p10` |
+| `/pua pro` | `/pua:pro` |
+| `/pua yes` | `/pua:yes` |
+| `/pua mama` | `/pua:mama` |
+| `/pua loop` | `/pua:pua-loop` |
+| `/pua kpi` | `/pua:kpi` |
+| `/pua survey` | `/pua:survey` |
+| `/pua flavor` | `/pua:flavor` |
 
 ### OpenAI Codex CLI
 
@@ -246,6 +329,45 @@ mkdir -p .agents/prompts
 curl -o .agents/prompts/pua.md \
   https://raw.githubusercontent.com/tanweai/pua/main/commands/pua.md
 ```
+
+### pi coding agent
+
+PUA 现在同时提供 pi.dev package 和轻量 extension-only 适配层。
+
+从当前仓库安装 package：
+
+```bash
+pi install ./pi/package
+```
+
+发布到 npm 后安装：
+
+```bash
+pi install npm:@tanweai/pi-pua
+```
+
+仅安装 extension：
+
+```bash
+mkdir -p ~/.pi/agent/extensions/pua
+cp -R ./pi/pua/. ~/.pi/agent/extensions/pua/
+```
+
+重启 pi 后可使用 `/pua-on`、`/pua-off`、`/pua-status`、`/pua-reset`。详见 [`pi/pua/INSTALL.md`](pi/pua/INSTALL.md) 和 [`pi/package/README.md`](pi/package/README.md)。
+
+### Trae
+
+Trae 版现在提供真正的 `SKILL.md` 包，同时保留可复制规则/Prompt：
+
+```bash
+npx skills add tanweai/pua --skill pua-trae -a trae -y
+```
+
+- Skill 包：[`.trae/skills/pua/SKILL.md`](.trae/skills/pua/SKILL.md)
+- 中文：[`trae/pua.md`](trae/pua.md)
+- 英文：[`trae/pua-en.md`](trae/pua-en.md)
+- Claude Code vs Trae 差异：[`trae/DIFF.md`](trae/DIFF.md)
+- 安装说明：[`trae/INSTALL.md`](trae/INSTALL.md)
 
 ### Cursor
 
@@ -478,50 +600,143 @@ High-Agency = 外部压力 + 内在驱动（核反应堆 — 自维持链式反�
 4. **"做"导向身份** — P8 身份锚定：每个行动反映你是谁，而不只是被告知做什么
 5. **自修复机制** — Recovery Protocol：卡住时先自我诊断，再触发外部压力
 
-### 安装 High-Agency（Claude Code）
+> High-Agency 特性已内置于当前 pua skill，安装 pua 即可使用，无需额外操作。
 
-```bash
-# 通过 marketplace（同一插件，附加 skill）
-claude plugin marketplace add tanweai/pua
-claude plugin install pua@pua-skills
-# High-Agency skill 自动可用，名称为 "high-agency"
-```
+## 方法论智能路由：PUA v3（Claude Code）
 
-### 与 PUA v1 搭配使用
+**v3 = v2 + 智能方法论路由 + 代码级行为检测**
 
-High-Agency 可独立使用，也可**与 PUA v1 叠加**。叠加时：
+v2 用压力旁白激励 Agent。v3 更进一步：自动根据任务类型选择**最优方法论**，当方法论失效时，自动切换到不同的方法论。
 
-```
-1. 任务开始 → 读 builder-journal.md + [校准]
-2. 执行中 → [战果] 标记 + 质量罗盘 + 全链路审视
-3. 第 1 次失败 → 自然调整（两个 skill 都不额外触发）
-4. 第 2 次失败 → Recovery Protocol 触发（自救窗口）
-5. 自救失败 → PUA L1 接管，正常 L1/L2/L3/L4 升级
-6. 任务完成 → 质量罗盘终检 + 元认知归档
-```
+### 工作原理
+
+任务进入 → 分析类型 → 自动选择最优方法论
+- Debug/修 Bug → 🔴 华为（RCA 根因分析 + 蓝军自攻击）
+- 构建新功能 → ⬛ Musk（The Algorithm: 质疑→删除→简化→加速→自动化）
+- 调研/搜索 → ⚫ 百度（搜索先于一切）
+- 架构决策 → 🔶 Amazon（Working Backwards）
+- 性能优化 → 🟡 字节（A/B Test + 数据驱动）
+- 默认 → 🟠 阿里（闭环方法论）
+
+连续失败时自动切换：
+- 原地打转 → ⬛ Musk → 🟣 拼多多 → 🔴 华为
+- 放弃/推锅 → 🟤 Netflix → 🔴 华为 → ⬛ Musk
+- 质量差 → ⬜ Jobs → 🟧 小米 → 🟤 Netflix
+- 没搜就猜 → ⚫ 百度 → 🔶 Amazon → 🟡 字节
+
+### v3 Hook 系统（Claude Code 专属）
+
+| Hook | 触发时机 | 功能 |
+|------|---------|------|
+| **SessionStart** | 每次会话启动 | 通过 additionalContext 注入行为协议+方法论+路由（系统级，非建议性） |
+| **PostToolUse** | 每次 Bash 命令后 | 检测连续失败，自动升级压力 L1→L4，建议/强制切换方法论 |
+| **UserPromptSubmit** | 用户挫败短语 | 在模型响应前拦截"又错了""try harder"等，注入经过过滤的 PUA 上下文 |
+| **PreCompact** | 上下文压缩前 | 保存压力等级+失败次数，跨压缩恢复 |
+
+> v3 hook 功能需要 Claude Code。其他平台使用核心 skill，不含 hook。
 
 ## 搭配使用
 
+- `/pua:p9` — P9 Tech Lead 模式，用于管理 Agent 团队
+- `/pua:pro` — 自进化追踪、KPI 报告、段位系统
 - `superpowers:systematic-debugging` — PUA 加动力层，systematic-debugging 提供方法论
 - `superpowers:verification-before-completion` — 防止虚假 "已修复" 声明
-- `high-agency` + `pua` — 双层叠加：内在驱动 + 外部压力，Recovery Protocol 先于 L1
 
-## 贡献数据
+## 架构与命令
 
-上传你的 Claude Code / Codex CLI 对话记录（`.jsonl`），帮助我们改进 PUA Skill 的效果。
+### 各平台触发方式
 
-**[上传入口 →](https://openpua.ai/#/contribute)**
+| 平台 | 自动触发 | 手动触发 |
+|------|---------|---------|
+| **Claude Code** | 是（skill description 匹配） | 见下方命令列表 |
+| **Codex CLI** | 是（skill description 匹配） | `$pua` 或 `/prompts:pua` |
+| **Cursor** | 是（`.mdc` 规则，Agent Discretion） | — （仅自动） |
+| **Kiro** | 是（steering 文件或 skill） | — （仅自动） |
+| **CodeBuddy** | 是（skill description 匹配） | 插件命令（同 Claude Code） |
+| **OpenClaw** | 是（skill description 匹配） | — |
+| **Google Antigravity** | 是（skill description 匹配） | — |
+| **OpenCode** | 是（skill description 匹配） | — |
+| **VSCode Copilot** | 是（instructions 文件） | Copilot Chat 输入 `/pua` |
 
-上传的文件将用于 Benchmark 测试和消融实验（Ablation Study）分析，帮助量化不同 PUA 策略对 AI 调试行为的影响。
+> **注意：** p7/p9/p10/pro/yes/pua-loop 等子模式为 **Claude Code 专属**——其他平台仅安装核心 skill。
 
-获取 `.jsonl` 文件：
-```bash
-# Claude Code
-ls ~/.claude/projects/*/sessions/*.jsonl
+### 架构（Claude Code）
 
-# Codex CLI
-ls ~/.codex/sessions/*.jsonl
 ```
+/pua:pua        → 核心引擎 — 三条红线 + 味道 + 压力升级 + 方法论路由 (v3)
+/pua:p7         → P7 骨干 — 方案驱动执行
+/pua:p9         → P9 Tech Lead — Task Prompt 管理 + Agent 团队
+/pua:p10        → P10 CTO — 战略方向
+/pua:pro        → 自进化 + KPI + 段位 + survey
+/pua:yes        → ENFP 夸夸模式（规则不变，旁白反转）
+/pua:mama       → 妈妈唠叨模式（规则不变，旁白变成中国式妈妈碎碎念）
+/pua:shot       → v2 浓缩版单文件（449 行，零依赖，全量注入）
+/pua:pua-loop   → 自动迭代（PUA 压力 × 循环机制；信号：<loop-abort>, <loop-pause>）
+/pua:pua-en     → 英文 PIP 版
+/pua:pua-ja     → 日本語版
+
+Hooks（v3，Claude Code 专属）：
+  SessionStart  → additionalContext 注入（味道 + 方法论 + 路由）
+  PostToolUse   → Bash 失败检测 → L1-L4 压力升级 + 方法论切换
+  UserPromptSubmit → 脚本内挫败关键词过滤 → PUA 上下文
+  PreCompact    → 状态持久化（压力等级 + 失败次数）
+  Stop          → 反馈收集 + PUA Loop 延续
+  SubagentStop  → Agent 生命周期会计（v3.2）— 写 teardown.jsonl，从 active-agents.json 移除
+```
+
+### 命令（Claude Code 专属）
+
+> **注意：** p7/p9/p10/pro/yes/pua-loop 等子模式为 Claude Code 专属。
+>
+> 每个子命令有两种等价调用方式：独立命令（`/pua:on`）或通过主命令传参（`/pua:pua on`），效果完全相同。
+
+| 命令 | 说明 |
+|------|------|
+| `/pua:pua` | 核心 PUA 引擎（阿里味默认） |
+| `/pua:p7` | P7 骨干模式 — 方案驱动执行 |
+| `/pua:p9` | P9 Tech Lead — 写 Prompt，管 Agent 团队 |
+| `/pua:p10` | P10 CTO — 战略方向 |
+| `/pua:pro` | 自进化 + KPI + 段位 |
+| `/pua:yes` | ENFP 夸夸模式 — 70% 鼓励 + 20% 正经 + 10% 戏谑 |
+| `/pua:mama` | 妈妈唠叨模式 — 中国式妈妈碎碎念，核心行为不变 |
+| `/pua:shot` | v2 浓缩版 — 449 行零依赖单文件，适合 sub-agent 注入 |
+| `/pua:pua-loop` | 自动迭代 — 跑到完成或达到最大轮次；`<loop-abort>原因</loop-abort>` 终止，`<loop-pause>需要什么</loop-pause>` 暂停 |
+| `/pua:on` | 默认开启（每次新会话自动 PUA） |
+| `/pua:off` | 关闭默认模式 + 反馈收集 |
+| `/pua:offline` 🆕 | **v3.3** — 离线模式：静默本地反馈问卷，保留 PUA 行为（本就不会上传任何数据） |
+| `/pua:survey` | 调研问卷（7 个部分） |
+| `/pua:flavor` | 切换 14 种大厂味道 |
+| `/pua:kpi` | 生成 KPI 报告卡 |
+| `/pua:cancel-pua-loop` | 取消当前 PUA Loop（删除状态文件） |
+| `/pua:team-status` 🆕 | **v3.2** — 列出当前在场阵容（活跃 agent、PID、TTL、年龄；Netflix Keeper Test 工程版） |
+| `/pua:reap-orphans` 🆕 | **v3.2** — 扫描并回收孤儿 agent（state mtime > 30min 且无心跳的自动释放） |
+| `/pua:teardown-all` 🆕 | **v3.2** — 级联释放所有活跃 agent（P10 → P9 → P8 → P7 全员释放） |
+
+## 隐私 — 不收集任何数据
+
+PUA Skill 不向网络发送任何内容：没有账号、没有 telemetry、没有上传。原先存在的五条采集通道已从客户端和服务端整体移除：
+
+| 已移除 | 曾经发送的内容 |
+|--------|----------------|
+| session 语料上传 | 脱敏后的对话 `.jsonl` 全文 |
+| 评分反馈上报 | 评分、PUA 计数、味道、任务摘要 |
+| 静默心跳 telemetry | 随机安装 ID、插件版本、平台、味道 |
+| PUA 排行榜 | 邮箱、手机号、PUA 计数、L3+ 计数 |
+| pua-api 平台 | 手机号 + 短信验证码注册、静默事件上报、远端 prompt 模板拉取、支付流程 |
+
+任务结束时只显示非阻断、自愿的反馈提醒；运行 `/pua:survey quick` 并选择评分后，才向本机 `~/.pua/feedback.jsonl` 追加一行。跳过不记录。关闭提醒：`/pua:offline`，或在 `~/.pua/config.json` 里设 `feedback_frequency: 0`。
+
+`evals/test-no-telemetry.sh` 用反向断言守住这条线——扫描全仓的采集域名、endpoint 路径、出站请求体和已删文件，回归会让测试失败而不是静默上线。
+
+想给自己留一份脱敏 session？`hooks/sanitize-session.sh` 作为独立离线工具保留：
+
+```bash
+bash hooks/sanitize-session.sh <输入.jsonl> <输出.jsonl>
+```
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=tanweai/pua&type=Date)](https://star-history.com/#tanweai/pua&Date)
 
 ## License
 
